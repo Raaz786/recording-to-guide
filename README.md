@@ -8,6 +8,8 @@ Record yourself doing a task once. Get a how-to document you can hand to a teamm
 
 Everything runs on your Mac. Nothing is uploaded.
 
+![The app showing a guide made from a screen recording](website/assets/screenshot-editor.png)
+
 ## Who it is for
 
 Agency owners and freelancers who train people, and anyone who explains the same process more than once.
@@ -90,6 +92,7 @@ The first time it transcribes narration, macOS asks whether `rtg` may use speech
 ## Website and brand
 
 - `website/` is the project's website: plain static files with no build step. `netlify.toml` tells Netlify to serve that folder.
+- `demo/` is a Remotion project that makes the demo recording, the gallery images and the demo video. See `demo/README.md`.
 - `branding/` holds the logo and the colour, type and voice rules. Run `scripts/make-icon.sh` after changing the logo.
 
 ## Development

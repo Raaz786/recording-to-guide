@@ -94,7 +94,7 @@ The app does not need this. An app is its own responsible process and uses `Appl
 - While editing, steps keep the numbers they were created with. `GuideResult.renumbered()` numbers them 1, 2, 3 once, at export, and renames their images to match.
 - Export uses the standard save panel and then shows the result in Finder.
 - `scripts/build-app.sh` wraps the built binary into `dist/Recording to Guide.app` and signs it ad hoc.
-- `--snapshot <png> [--recording <file>]` saves a picture of the window and quits, so the app's appearance can be checked from a script.
+- `--snapshot <png>` saves a picture of the window and quits, so the app's appearance can be checked, and its screenshots made, from a script. Options: `--recording <file>`, `--narration <locale>`, `--width` and `--height`, `--scroll <points>`.
 
 ## Error handling
 

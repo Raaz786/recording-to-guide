@@ -46,21 +46,10 @@
   </div>
 
   <figure class="demo">
-    <div class="demo-recording">
-      <div class="demo-bar"><span class="rec" aria-hidden="true"></span><span>Screen Recording.mov</span><span class="demo-time">0:50</span></div>
-      <div class="demo-screen" aria-hidden="true">
-        <i class="w w1"></i><i class="w w2"></i><i class="w w3"></i>
-      </div>
-      <div class="demo-track" aria-hidden="true">
-        <i style="left: 6%"></i><i style="left: 38%"></i><i style="left: 71%"></i>
-      </div>
-    </div>
-    <ol class="demo-steps">
-      <li><span class="demo-shot s1" aria-hidden="true"></span><span><b>Step 1</b>Open Settings from the sidebar.</span></li>
-      <li><span class="demo-shot s2" aria-hidden="true"></span><span><b>Step 2</b>Choose Export.</span></li>
-      <li><span class="demo-shot s3" aria-hidden="true"></span><span><b>Step 3</b>Pick a folder and press Save.</span></li>
-    </ol>
-    <figcaption>Illustration: each moment the screen changes and settles becomes a step.</figcaption>
+    <video autoplay muted loop playsinline controls poster="assets/demo-poster.jpg" width="1280" height="720">
+      <source src="assets/demo.mp4" type="video/mp4">
+    </video>
+    <figcaption>A 34-second demo, made by running the app on a recording of a made-up reporting tool, so no real client data is shown.</figcaption>
   </figure>
 </section>
 
@@ -80,6 +69,20 @@
       <p>Save a Markdown folder with images, or one HTML file you can send to anyone.</p>
     </li>
   </ol>
+</section>
+
+<section class="section" id="look">
+  <h2>What it looks like</h2>
+  <div class="shots">
+    <figure>
+      <img src="assets/screenshot-editor.png" alt="The app showing step 1 of a guide: the narrator's words above a screenshot of a client list" width="1600" height="957" loading="lazy">
+      <figcaption>The editor: one card per step, with text you can change.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/screenshot-guide.png" alt="The exported guide open in a browser, titled Send a client their monthly report" width="1600" height="957" loading="lazy">
+      <figcaption>The exported guide, as one HTML file.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="section" id="who">

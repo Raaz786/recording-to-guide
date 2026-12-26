@@ -4,6 +4,7 @@ private/
 # Media files, wherever they sit
 *.mov
 *.mp4
+!website/assets/*.mp4
 *.m4a
 *.wav
 
@@ -24,3 +25,6 @@ build/
 # Swift Package Manager
 .build/
 Package.resolved
+
+# Local tool settings
+.claude/
