@@ -1,0 +1,22 @@
+# Personal recordings, test files and generated guides. Never pushed.
+private/
+
+# Media files, wherever they sit
+*.mov
+*.mp4
+*.m4a
+*.wav
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
