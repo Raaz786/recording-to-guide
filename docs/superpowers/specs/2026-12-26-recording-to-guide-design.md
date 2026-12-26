@@ -55,11 +55,11 @@ recording
 
 ### Scene detection
 
-1. Each thumbnail is 64 x 40 greyscale. The difference between two thumbnails is the mean absolute pixel difference, 0 to 1.
-2. A frame is "changed" when its difference from the previous frame exceeds `changeThreshold` (default 0.012).
-3. A scene starts at the first frame and after every run of changed frames. A scene must stay stable for at least `minSceneDuration` (default 1.5 s); shorter stretches merge into the next scene.
-4. A new scene is only kept if it differs from the previous kept scene by more than `sceneThreshold` (default 0.02). This drops flicker and cursor-only movement.
-5. The screenshot for a scene is taken near its end, when the screen has settled and shows the result of the action.
+1. Each thumbnail is 96 x 60 greyscale. The difference between two thumbnails is the share of pixels (0 to 1) whose brightness changed by more than 16 out of 255. Counting changed pixels, not averaging brightness, keeps a small low-contrast change such as a menu opening visible.
+2. A frame is "changed" when its difference from the previous frame exceeds `changeThreshold` (default 0.004).
+3. A changed frame starts a new run of frames. A run is a settled screen if it holds still for at least `minSceneDuration` (default 1.0 s); shorter runs are transitions and are skipped. The final run is always considered, so the last screen is kept even if the recording ends quickly.
+4. A settled screen becomes a new scene only if it differs from the previous kept scene by more than `sceneThreshold` (default 0.01). Otherwise the previous scene is extended. This drops flicker and cursor-only movement.
+5. The screenshot for a scene is its last settled frame.
 
 Thresholds are parameters, so they can be tuned against real recordings.
 
