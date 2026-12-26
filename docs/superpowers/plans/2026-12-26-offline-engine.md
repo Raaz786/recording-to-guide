@@ -948,7 +948,7 @@ enum TestVideo {
             }
         }
         input.markAsFinished()
-        await writer.finish()
+        await writer.finishWriting()
         guard writer.status == .completed else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
         return url
     }
