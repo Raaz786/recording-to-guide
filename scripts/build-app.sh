@@ -1,19 +1,28 @@
 #!/bin/bash
-# Builds "Recording to Guide.app" into dist/.
+# Builds "Recording to Guide.app" into dist/, for Apple silicon and Intel Macs,
+# plus a zip of it for sharing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-swift build -c release --product RecordingToGuide
-BINARY="$(swift build -c release --show-bin-path)/RecordingToGuide"
 APP="dist/Recording to Guide.app"
+ZIP="dist/Recording-to-Guide.zip"
 
-rm -rf "$APP"
+BINARIES=()
+for arch in arm64 x86_64; do
+    swift build -c release --arch "$arch" --product RecordingToGuide
+    BINARIES+=("$(swift build -c release --arch "$arch" --show-bin-path)/RecordingToGuide")
+done
+
+rm -rf "$APP" "$ZIP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BINARY" "$APP/Contents/MacOS/RecordingToGuide"
+lipo -create "${BINARIES[@]}" -output "$APP/Contents/MacOS/RecordingToGuide"
 cp Sources/RecordingToGuide/Info.plist "$APP/Contents/Info.plist"
 cp Sources/RecordingToGuide/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
-# Ad-hoc signature: enough to run on this Mac. Sharing the app without a warning needs a Developer ID.
+# Ad-hoc signature: enough to run. Opening it without a macOS warning on other Macs needs a Developer ID.
 codesign --force --sign - "$APP"
 
+ditto -c -k --keepParent "$APP" "$ZIP"
+
 echo "Built $APP"
+echo "Zipped $ZIP"

@@ -113,6 +113,8 @@ p code, li code { background: var(--surface); border: 1px solid var(--line); bor
 .section { padding-block: 72px; border-top: 1px solid var(--line); }
 .section h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
 .section-lede { color: var(--slate); margin-top: 16px; max-width: 40em; }
+.section .fine { max-width: 44em; margin-top: 24px; }
+.section .sub { font-size: 22px; margin-top: 56px; }
 
 /* How it works: the page reads like a guide, with the mark's dots down the side */
 

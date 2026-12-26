@@ -25,6 +25,7 @@
   </a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#who">Who it is for</a>
     <a href="#install">Install</a>
     <a class="nav-cta" href="https://github.com/Raaz786/recording-to-guide">GitHub</a>
   </nav>
@@ -38,10 +39,10 @@
     <h1>Record it once. Hand over the guide.</h1>
     <p class="lede">Recording to Guide turns a screen recording into a step-by-step guide with a screenshot for each step. You fix the wording, then export it for a teammate or a client.</p>
     <div class="actions">
-      <a class="button primary" href="https://github.com/Raaz786/recording-to-guide">Get it on GitHub</a>
+      <a class="button primary" href="https://github.com/Raaz786/recording-to-guide/releases">Download for Mac</a>
       <a class="button" href="#how">See how it works</a>
     </div>
-    <p class="fine">macOS 14 or later. Early release: you build it from source for now.</p>
+    <p class="fine">macOS 14 or later, Apple silicon and Intel. Early release: Apple has not verified it yet, so macOS asks you to approve it the first time.</p>
   </div>
 
   <figure class="demo">
@@ -81,6 +82,26 @@
   </ol>
 </section>
 
+<section class="section" id="who">
+  <h2>For agencies and freelancers who train people</h2>
+  <p class="section-lede">If you run an agency or work for yourself, you explain the same process again and again: to a new hire, to a client, to the person covering for you. You have probably recorded your screen to do it. This turns that recording into something people can follow without you.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Agency owners</h3>
+      <p>Record a process once, such as setting up a client account or pulling the monthly report, and hand a new team member a written guide they can follow at their own pace. Over time the guides become your operating manual.</p>
+    </div>
+    <div class="card">
+      <h3>Freelancers</h3>
+      <p>Hand over the work with instructions. Record how the client updates their site or schedules a post, export the guide, and send one file. The next time the question comes up, you send the guide again.</p>
+    </div>
+    <div class="card">
+      <h3>When you are the one being trained</h3>
+      <p>Sat through a walkthrough of a new tool or a client's system? Run the recording through the app and keep the steps as your own notes, instead of rewatching the video.</p>
+    </div>
+  </div>
+  <p class="fine">Client screens often show private data. Nothing is uploaded, so the recording and the guide stay on your Mac until you choose to share them.</p>
+</section>
+
 <section class="section" id="what">
   <h2>What you get</h2>
   <div class="grid">
@@ -117,19 +138,32 @@
     <li><strong>Narration in every language.</strong> It works for the languages Apple's on-device speech recognition supports. For others, choose None and it uses on-screen text.</li>
     <li><strong>See your clicks.</strong> A video does not record clicks, so steps come from screen changes.</li>
     <li><strong>Ignore scrolling.</strong> Every pause while scrolling becomes a step. Delete the extras in the editor.</li>
-    <li><strong>A one-click download.</strong> There is no signed release yet. You build it from source in one command.</li>
+    <li><strong>Open without a warning.</strong> Apple has not verified the app yet, so macOS asks you to approve it the first time you open it.</li>
   </ul>
 </section>
 
 <section class="section" id="install">
   <h2>Install</h2>
-  <p class="section-lede">You need macOS 14 or later and Apple's Command Line Tools. Full Xcode is not needed.</p>
-  <pre><code>xcode-select --install
-git clone https://github.com/Raaz786/recording-to-guide.git
+  <ol class="steps">
+    <li>
+      <h3>Download</h3>
+      <p>Get <code>Recording-to-Guide.zip</code> from the <a href="https://github.com/Raaz786/recording-to-guide/releases">releases page</a>, unzip it, and move the app to your Applications folder.</p>
+    </li>
+    <li>
+      <h3>Approve it once</h3>
+      <p>Open the app. macOS will say it could not verify it. Go to System Settings, then Privacy &amp; Security, and choose Open Anyway. You only do this the first time.</p>
+    </li>
+    <li>
+      <h3>Drop a recording</h3>
+      <p>If you talk in your recordings, pick your language under Narration first.</p>
+    </li>
+  </ol>
+  <h3 class="sub">Or build it yourself</h3>
+  <p class="section-lede">You need Apple's Command Line Tools. Full Xcode is not needed.</p>
+  <pre><code>git clone https://github.com/Raaz786/recording-to-guide.git
 cd recording-to-guide
 scripts/build-app.sh
 open "dist/Recording to Guide.app"</code></pre>
-  <p class="fine">The first line is only needed if you have never installed the Command Line Tools.</p>
 </section>
 
 </main>

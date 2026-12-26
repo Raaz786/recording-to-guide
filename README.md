@@ -8,11 +8,31 @@ Record yourself doing a task once. Get a how-to document you can hand to a teamm
 
 Everything runs on your Mac. Nothing is uploaded.
 
+## Who it is for
+
+Agency owners and freelancers who train people, and anyone who explains the same process more than once.
+
+- **Agency owners:** record a process once and hand a new team member a written guide. Over time the guides become your operating manual.
+- **Freelancers:** hand over the work with instructions. Record how the client does the task, export the guide, send one file.
+- **When you are the one being trained:** run the recording of a walkthrough through the app and keep the steps as your own notes.
+
+Client screens often show private data. Nothing is uploaded, so recordings and guides stay on your Mac until you share them.
+
 ## Status
 
-Early. The Mac app and the `rtg` Terminal command both work. There is no downloadable release yet; build it from source.
+Early. The Mac app and the `rtg` Terminal command both work.
 
 ## The app
+
+1. Download `Recording-to-Guide.zip` from the [releases page](https://github.com/Raaz786/recording-to-guide/releases), unzip it, and move the app to Applications. It runs on Apple silicon and Intel Macs.
+2. Open it. Apple has not verified the app yet, so macOS blocks it the first time: go to System Settings > Privacy & Security and choose **Open Anyway**.
+3. Drop a screen recording on the window, or choose one.
+4. Fix the step text and delete the steps you do not want.
+5. Export a Markdown folder or one HTML file.
+
+If you talk in your recordings, pick your language under Narration first. The first time, macOS asks whether the app may use speech recognition. For a language that is not in the list, choose None.
+
+To build the app yourself instead:
 
 ```bash
 git clone https://github.com/Raaz786/recording-to-guide.git
@@ -20,12 +40,6 @@ cd recording-to-guide
 scripts/build-app.sh
 open "dist/Recording to Guide.app"
 ```
-
-1. Drop a screen recording on the window, or choose one.
-2. Fix the step text and delete the steps you do not want.
-3. Export a Markdown folder or one HTML file.
-
-If you talk in your recordings, pick your language under Narration first. The first time, macOS asks whether the app may use speech recognition. For a language that is not in the list, choose None.
 
 ## How it works
 
