@@ -7,6 +7,7 @@ let package = Package(
     products: [
         .library(name: "GuideKit", targets: ["GuideKit"]),
         .executable(name: "rtg", targets: ["rtg"]),
+        .executable(name: "RecordingToGuide", targets: ["RecordingToGuide"]),
     ],
     targets: [
         .target(name: "GuideKit"),
@@ -22,6 +23,11 @@ let package = Package(
                     "-Xlinker", "Sources/rtg/Info.plist",
                 ]),
             ]
+        ),
+        .executableTarget(
+            name: "RecordingToGuide",
+            dependencies: ["GuideKit"],
+            exclude: ["Info.plist"]
         ),
         .testTarget(name: "GuideKitTests", dependencies: ["GuideKit"]),
     ]
