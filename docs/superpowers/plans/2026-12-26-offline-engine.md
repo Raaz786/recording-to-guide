@@ -1847,3 +1847,16 @@ Update the "Scene detection" section of the spec so the thresholds and the diffe
 git add -A Sources Tests docs
 git commit -m "Tune scene detection against real recordings"
 ```
+
+---
+
+## Changes made during execution
+
+Tasks 1 to 10 were carried out as written, apart from one API name in `TestVideo.swift` (`finishWriting()`), which is corrected above. Task 11 led to these changes, which the task text above does not show:
+
+- **Speech helper.** Asking for speech permission from a Terminal command made macOS stop the process. `Sources/rtg/SpeechHelper.swift` now runs recognition in a helper copy of `rtg` that is its own responsible process. See "Speech permission in the `rtg` command" in the spec.
+- **`AudioExtractor`.** Audio export moved out of `AppleSpeechTranscriber` into its own public unit, and `AppleSpeechTranscriber.transcribeAudio(at:)` became public, so the helper can be handed an audio file. `SpokenSegment` is `Codable`. Tests: `Tests/GuideKitTests/AudioExtractorTests.swift`.
+- **Progress output** is line-buffered, so it shows when piped.
+- **Thresholds were not changed.** On a 50-second click-through recording the defaults found 9 steps, all distinct and sharp. Raising `minSceneDuration` to 1.5 s dropped 6 of them, because real screens were often held for only about a second.
+
+The code in the repository is the source of truth where it differs from the blocks above.

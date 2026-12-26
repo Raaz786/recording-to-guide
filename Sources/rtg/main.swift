@@ -23,6 +23,11 @@ func fail(_ message: String) -> Never {
 
 var arguments = Array(CommandLine.arguments.dropFirst())
 
+// Internal mode: this process is the speech helper. See SpeechHelper.swift.
+if arguments.count == 3, arguments[0] == HelperTranscriber.flag {
+    await HelperTranscriber.runAsHelper(audioPath: arguments[1], localeIdentifier: arguments[2])
+}
+
 func value(for option: String) -> String {
     guard !arguments.isEmpty else { fail("Missing value for \(option).") }
     return arguments.removeFirst()
@@ -58,6 +63,9 @@ while !arguments.isEmpty {
     }
 }
 
+// Show progress as it happens, also when the output is piped.
+setlinebuf(stdout)
+
 guard let input else { fail(usage) }
 let recording = URL(fileURLWithPath: input)
 guard FileManager.default.fileExists(atPath: recording.path) else { fail("No file at \(recording.path).") }
@@ -66,7 +74,7 @@ let folder = out.map { URL(fileURLWithPath: $0) }
     ?? recording.deletingLastPathComponent()
         .appendingPathComponent(recording.deletingPathExtension().lastPathComponent + " guide")
 
-let transcriber: (any Transcriber)? = useSpeech ? AppleSpeechTranscriber(locale: Locale(identifier: locale)) : nil
+let transcriber: (any Transcriber)? = useSpeech ? HelperTranscriber(localeIdentifier: locale) : nil
 let pipeline = GuidePipeline(transcriber: transcriber)
 
 do {

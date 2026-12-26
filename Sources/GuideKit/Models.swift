@@ -36,7 +36,7 @@ public struct Scene: Equatable, Sendable {
 }
 
 /// Words spoken between two times in the recording.
-public struct SpokenSegment: Equatable, Sendable {
+public struct SpokenSegment: Equatable, Sendable, Codable {
     public let start: Double
     public let end: Double
     public let text: String

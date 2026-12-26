@@ -36,6 +36,8 @@ Each unit has one job and can be tested alone.
 | `SceneDetector` | Pure function. Takes the thumbnails, returns scenes: stretches where the screen is stable, split wherever it changes and settles. | nothing |
 | `ScreenTextReader` | Reads the text in one image. | Vision |
 | `Transcriber` (protocol) | Turns the audio track into timed spoken segments. First implementation: `AppleSpeechTranscriber`, on-device. | Speech |
+| `AudioExtractor` | Writes the recording's sound to a temporary audio file, which is what the speech API reads. | AVFoundation |
+| `SpeechGrouping` | Pure function. Joins timed words into phrases, split at sentence ends and pauses. | nothing |
 | `StepBuilder` | Pure function. Combines scenes, spoken segments and on-screen text into ordered steps. | nothing |
 | `GuideExporter` | Writes the guide as Markdown plus an images folder, or as one self-contained HTML file. | Foundation |
 | `GuidePipeline` | Runs the units in order and reports progress. | all of the above |
@@ -78,6 +80,12 @@ Each step records which source produced its text.
 - Markdown: `guide.md` with a title, a numbered heading per step, the step text and the image. Screenshots go to `images/step-01.png` and so on.
 - HTML: one file with the images embedded, for sending to someone.
 
+### Speech permission in the `rtg` command
+
+macOS grants privacy permissions to the "responsible" process, which for a Terminal command is the app that launched it. That app has no speech-recognition usage text, so macOS stops any command that asks for speech permission from under it. `rtg` therefore runs the recognition in a helper: a second copy of itself, started as its own responsible process, carrying an embedded `Info.plist`. The main process extracts the audio, hands the helper a temporary audio file, and reads the phrases back as JSON. If the helper is refused or stopped, the main process continues with on-screen text.
+
+The app does not need this. An app is its own responsible process and uses `AppleSpeechTranscriber` directly.
+
 ## Error handling
 
 - File is not a readable video: stop with a clear message.
@@ -102,6 +110,7 @@ Each step records which source produced its text.
 
 - Apple's on-device speech recognition has no Malayalam. Narration in an unsupported language falls back to screen text. Whisper can be added later behind the `Transcriber` protocol.
 - A video does not record clicks, so steps come from screen changes, not from input events.
+- Every pause while scrolling counts as a settled screen. A recording that scrolls through a long page gives many steps (34 from one 162-second spreadsheet walkthrough). The app's delete button handles this; a "fewer steps" control or scroll detection can come later.
 - Without a paid Apple Developer account the app is not notarized. People who download it must approve it once in System Settings.
 
 ## Out of scope for now

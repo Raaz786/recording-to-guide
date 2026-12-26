@@ -37,18 +37,19 @@ public struct AppleSpeechTranscriber: Transcriber {
     }
 
     public func transcribe(url: URL) async throws -> [SpokenSegment] {
-        let asset = AVURLAsset(url: url)
-        guard try await !asset.loadTracks(withMediaType: .audio).isEmpty else {
-            throw TranscriptionError.noAudioTrack
-        }
+        let audio = try await AudioExtractor.export(from: url)
+        defer { try? FileManager.default.removeItem(at: audio) }
+        return try await transcribeAudio(at: audio)
+    }
+
+    /// Transcribes an audio file. Asks for speech-recognition permission the first time.
+    public func transcribeAudio(at audio: URL) async throws -> [SpokenSegment] {
         guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.supportsOnDeviceRecognition else {
             throw TranscriptionError.localeUnsupported(locale.identifier)
         }
         guard await Self.authorize() else {
             throw TranscriptionError.notAuthorized
         }
-        let audio = try await Self.exportAudio(from: asset)
-        defer { try? FileManager.default.removeItem(at: audio) }
         let words = await Self.recognize(audio: audio, with: recognizer)
         return SpeechGrouping.phrases(from: words)
     }
@@ -59,18 +60,6 @@ public struct AppleSpeechTranscriber: Transcriber {
                 continuation.resume(returning: status == .authorized)
             }
         }
-    }
-
-    private static func exportAudio(from asset: AVURLAsset) async throws -> URL {
-        let output = FileManager.default.temporaryDirectory.appendingPathComponent("rtg-audio-\(UUID().uuidString).m4a")
-        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
-            throw TranscriptionError.audioExportFailed
-        }
-        session.outputURL = output
-        session.outputFileType = .m4a
-        await session.export()
-        guard session.status == .completed else { throw TranscriptionError.audioExportFailed }
-        return output
     }
 
     /// Timed words. An error from the recognizer (it reports "no speech" as one) ends the task with the words so far.
@@ -97,5 +86,26 @@ public struct AppleSpeechTranscriber: Transcriber {
                 continuation.resume(returning: words)
             }
         }
+    }
+}
+
+/// Pulls the sound out of a recording.
+public enum AudioExtractor {
+    /// Writes the recording's audio to a temporary `.m4a` and returns its URL. The caller deletes it.
+    /// The speech API reads audio files, not video containers.
+    public static func export(from url: URL) async throws -> URL {
+        let asset = AVURLAsset(url: url)
+        guard let tracks = try? await asset.loadTracks(withMediaType: .audio), !tracks.isEmpty else {
+            throw TranscriptionError.noAudioTrack
+        }
+        let output = FileManager.default.temporaryDirectory.appendingPathComponent("rtg-audio-\(UUID().uuidString).m4a")
+        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
+            throw TranscriptionError.audioExportFailed
+        }
+        session.outputURL = output
+        session.outputFileType = .m4a
+        await session.export()
+        guard session.status == .completed else { throw TranscriptionError.audioExportFailed }
+        return output
     }
 }

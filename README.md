@@ -47,13 +47,14 @@ Options:
 | `--locale <id>` | Language of the narration, such as `en-US` or `en-IN` |
 | `--no-speech` | Ignore the audio and use on-screen text only |
 
-The first time it transcribes narration, macOS asks for permission to use speech recognition.
+The first time it transcribes narration, macOS asks whether `rtg` may use speech recognition. If you decline, the guide is still made, from on-screen text. You can change the answer in System Settings > Privacy & Security > Speech Recognition.
 
 ## Limits
 
 - Narration works for languages Apple's on-device speech recognition supports. Others fall back to on-screen text.
 - A video does not record clicks, so steps come from screen changes.
 - Silent recordings give rougher step text than narrated ones.
+- Every pause while scrolling becomes a step, so a recording that scrolls through a long page gives many steps.
 
 ## Development
 
