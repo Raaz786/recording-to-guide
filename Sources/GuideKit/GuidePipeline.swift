@@ -5,6 +5,11 @@ import Foundation
 public struct GuideResult: Sendable {
     public var guide: Guide
     public var images: [String: Data]
+
+    public init(guide: Guide, images: [String: Data]) {
+        self.guide = guide
+        self.images = images
+    }
 }
 
 /// Runs the whole conversion: recording in, guide out.
