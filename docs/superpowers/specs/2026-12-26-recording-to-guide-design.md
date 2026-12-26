@@ -1,0 +1,109 @@
+# recording-to-guide: design
+
+Date: 2026-12-26
+Status: approved
+
+## Goal
+
+A free, open-source Mac app that turns a screen recording into a step-by-step written guide with screenshots. The user drops a `.mov` or `.mp4` onto the app, corrects the detected steps, and exports the guide.
+
+## Decisions
+
+| Question | Decision |
+|---|---|
+| Narrated or silent recordings | Both. Use the voice when present, fall back to on-screen text when silent. |
+| Who writes the step text | Offline by default. An optional AI rewrite uses the user's own API key. |
+| Form | Native Mac app. A Terminal command ships alongside it. |
+| Language and tooling | Swift, Swift Package Manager, Apple frameworks only. No third-party dependencies. Builds with the Command Line Tools; full Xcode is not required. |
+| Minimum macOS | 14 |
+| License | MIT |
+
+## Architecture
+
+One Swift package with three targets:
+
+- `GuideKit`: library. The whole pipeline, no user interface.
+- `rtg`: command-line executable. A thin wrapper around `GuideKit`.
+- `RecordingToGuide`: the SwiftUI app (milestone 2). A thin wrapper around `GuideKit`.
+
+### GuideKit units
+
+Each unit has one job and can be tested alone.
+
+| Unit | Job | Depends on |
+|---|---|---|
+| `FrameSampler` | Reads the video. Returns a small greyscale thumbnail every 0.5 s, and full-size frames at requested times. | AVFoundation |
+| `SceneDetector` | Pure function. Takes the thumbnails, returns scenes: stretches where the screen is stable, split wherever it changes and settles. | nothing |
+| `ScreenTextReader` | Reads the text in one image. | Vision |
+| `Transcriber` (protocol) | Turns the audio track into timed spoken segments. First implementation: `AppleSpeechTranscriber`, on-device. | Speech |
+| `StepBuilder` | Pure function. Combines scenes, spoken segments and on-screen text into ordered steps. | nothing |
+| `GuideExporter` | Writes the guide as Markdown plus an images folder, or as one self-contained HTML file. | Foundation |
+| `GuidePipeline` | Runs the units in order and reports progress. | all of the above |
+
+### Data flow
+
+```
+recording
+  -> FrameSampler (thumbnails)
+  -> SceneDetector (scenes, one screenshot time each)
+  -> FrameSampler (full-size screenshot per scene)
+  -> ScreenTextReader (text per screenshot)
+  -> Transcriber (spoken segments, if there is usable audio)
+  -> StepBuilder (steps)
+  -> GuideExporter (guide.md + images/, or guide.html)
+```
+
+### Scene detection
+
+1. Each thumbnail is 64 x 40 greyscale. The difference between two thumbnails is the mean absolute pixel difference, 0 to 1.
+2. A frame is "changed" when its difference from the previous frame exceeds `changeThreshold` (default 0.012).
+3. A scene starts at the first frame and after every run of changed frames. A scene must stay stable for at least `minSceneDuration` (default 1.5 s); shorter stretches merge into the next scene.
+4. A new scene is only kept if it differs from the previous kept scene by more than `sceneThreshold` (default 0.02). This drops flicker and cursor-only movement.
+5. The screenshot for a scene is taken near its end, when the screen has settled and shows the result of the action.
+
+Thresholds are parameters, so they can be tuned against real recordings.
+
+### Step text
+
+For each scene, in order of preference:
+
+1. **Spoken**: the words spoken during the scene. A spoken segment belongs to the scene that contains its midpoint.
+2. **Screen text**: text lines that are on this screenshot but were not on the previous one, largest first, limited to a few lines. Written as "New on screen: ...".
+3. **None**: a placeholder the user fills in.
+
+Each step records which source produced its text.
+
+### Export
+
+- Markdown: `guide.md` with a title, a numbered heading per step, the step text and the image. Screenshots go to `images/step-01.png` and so on.
+- HTML: one file with the images embedded, for sending to someone.
+
+## Error handling
+
+- File is not a readable video: stop with a clear message.
+- No audio track, silent audio, speech permission denied, or locale unsupported on-device: skip transcription, continue with screen text, and say so in the result.
+- No scene changes detected: produce a one-step guide from the last frame.
+- Export folder exists: write into it; never delete existing files outside the guide's own files.
+
+## Testing
+
+- `SceneDetector` and `StepBuilder` are pure and get unit tests with synthetic input.
+- `GuideExporter` is tested by writing to a temporary folder.
+- `FrameSampler`, `ScreenTextReader` and the pipeline are tested against a short video generated in the test.
+- Manual check: run `rtg` on real recordings and read the guide.
+
+## Milestones
+
+1. **Engine and `rtg` command.** The full offline pipeline, tested on real recordings.
+2. **The app.** Drop area, step list with editable text and delete, export.
+3. **Optional AI rewrite.** A `StepWriter` protocol with a Claude implementation using the user's key, stored in the Keychain.
+
+## Known limits
+
+- Apple's on-device speech recognition has no Malayalam. Narration in an unsupported language falls back to screen text. Whisper can be added later behind the `Transcriber` protocol.
+- A video does not record clicks, so steps come from screen changes, not from input events.
+- Without a paid Apple Developer account the app is not notarized. People who download it must approve it once in System Settings.
+
+## Out of scope for now
+
+PDF export, cursor and click highlighting, step merging and reordering, recording from inside the app, automatic updates.
