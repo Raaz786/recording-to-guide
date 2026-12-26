@@ -4,6 +4,8 @@
 <dict>
     <key>CFBundleExecutable</key>
     <string>RecordingToGuide</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.raaz786.recording-to-guide</string>
     <key>CFBundleName</key>

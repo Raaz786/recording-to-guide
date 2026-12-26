@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording to Guide: turn a screen recording into a step-by-step guide</title>
+<meta name="description" content="A free, open-source Mac app that turns a screen recording into a step-by-step guide with screenshots. It runs entirely on your Mac.">
+<meta property="og:title" content="Recording to Guide">
+<meta property="og:description" content="Record it once. Hand over the guide. A free, open-source Mac app that runs entirely on your Mac.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101623">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Recording to Guide, home">
+    <img src="assets/mark.svg" alt="" width="36" height="36">
+    <span>Recording to Guide</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a class="nav-cta" href="https://github.com/Raaz786/recording-to-guide">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="rec" aria-hidden="true"></span>Free and open source for Mac</p>
+    <h1>Record it once. Hand over the guide.</h1>
+    <p class="lede">Recording to Guide turns a screen recording into a step-by-step guide with a screenshot for each step. You fix the wording, then export it for a teammate or a client.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/Raaz786/recording-to-guide">Get it on GitHub</a>
+      <a class="button" href="#how">See how it works</a>
+    </div>
+    <p class="fine">macOS 14 or later. Early release: you build it from source for now.</p>
+  </div>
+
+  <figure class="demo">
+    <div class="demo-recording">
+      <div class="demo-bar"><span class="rec" aria-hidden="true"></span><span>Screen Recording.mov</span><span class="demo-time">0:50</span></div>
+      <div class="demo-screen" aria-hidden="true">
+        <i class="w w1"></i><i class="w w2"></i><i class="w w3"></i>
+      </div>
+      <div class="demo-track" aria-hidden="true">
+        <i style="left: 6%"></i><i style="left: 38%"></i><i style="left: 71%"></i>
+      </div>
+    </div>
+    <ol class="demo-steps">
+      <li><span class="demo-shot s1" aria-hidden="true"></span><span><b>Step 1</b>Open Settings from the sidebar.</span></li>
+      <li><span class="demo-shot s2" aria-hidden="true"></span><span><b>Step 2</b>Choose Export.</span></li>
+      <li><span class="demo-shot s3" aria-hidden="true"></span><span><b>Step 3</b>Pick a folder and press Save.</span></li>
+    </ol>
+    <figcaption>Illustration: each moment the screen changes and settles becomes a step.</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <h3>Drop a recording</h3>
+      <p>Drag a <code>.mov</code> or <code>.mp4</code> onto the window. The app finds every moment where the screen changes and then settles, and takes a screenshot there.</p>
+    </li>
+    <li>
+      <h3>Fix the steps</h3>
+      <p>Each step gets a line of text. If you talked while recording, it uses your words. If you did not, it uses the text that newly appeared on screen. Edit any line, and delete the steps you do not want.</p>
+    </li>
+    <li>
+      <h3>Export the guide</h3>
+      <p>Save a Markdown folder with images, or one HTML file you can send to anyone.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section" id="what">
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Nothing leaves your Mac</h3>
+      <p>The video, the screenshots and the transcription all stay on your computer. There is no account and no upload.</p>
+    </div>
+    <div class="card">
+      <h3>Your voice becomes the text</h3>
+      <p>Narration is transcribed on-device, in the languages your Mac supports, and attached to the step it was spoken over.</p>
+    </div>
+    <div class="card">
+      <h3>Works on silent recordings</h3>
+      <p>No narration? The app reads the screen and uses what newly appeared as a starting caption.</p>
+    </div>
+    <div class="card">
+      <h3>Two export formats</h3>
+      <p>Markdown for wikis and docs. A single self-contained HTML file for email and chat.</p>
+    </div>
+    <div class="card">
+      <h3>A Terminal command too</h3>
+      <p><code>rtg recording.mov</code> does the same job from a script.</p>
+    </div>
+    <div class="card">
+      <h3>Open source</h3>
+      <p>MIT licensed. Written in Swift with Apple frameworks only, so there is nothing else to install.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <h2>What it cannot do yet</h2>
+  <ul class="limits">
+    <li><strong>Narration in every language.</strong> It works for the languages Apple's on-device speech recognition supports. For others, choose None and it uses on-screen text.</li>
+    <li><strong>See your clicks.</strong> A video does not record clicks, so steps come from screen changes.</li>
+    <li><strong>Ignore scrolling.</strong> Every pause while scrolling becomes a step. Delete the extras in the editor.</li>
+    <li><strong>A one-click download.</strong> There is no signed release yet. You build it from source in one command.</li>
+  </ul>
+</section>
+
+<section class="section" id="install">
+  <h2>Install</h2>
+  <p class="section-lede">You need macOS 14 or later and Apple's Command Line Tools. Full Xcode is not needed.</p>
+  <pre><code>xcode-select --install
+git clone https://github.com/Raaz786/recording-to-guide.git
+cd recording-to-guide
+scripts/build-app.sh
+open "dist/Recording to Guide.app"</code></pre>
+  <p class="fine">The first line is only needed if you have never installed the Command Line Tools.</p>
+</section>
+
+</main>
+
+<footer class="bottom">
+  <p>Recording to Guide is free software under the MIT License.</p>
+  <p><a href="https://github.com/Raaz786/recording-to-guide">Source on GitHub</a> · <a href="https://github.com/Raaz786/recording-to-guide/issues">Report a problem</a></p>
+</footer>
+
+</body>
+</html>

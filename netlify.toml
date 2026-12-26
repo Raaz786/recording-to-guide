@@ -1,0 +1,3 @@
+# The website is plain static files: no build step.
+[build]
+  publish = "website"

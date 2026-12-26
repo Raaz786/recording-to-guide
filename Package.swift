@@ -27,7 +27,7 @@ let package = Package(
         .executableTarget(
             name: "RecordingToGuide",
             dependencies: ["GuideKit"],
-            exclude: ["Info.plist"]
+            exclude: ["Info.plist", "AppIcon.icns"]
         ),
         .testTarget(name: "GuideKitTests", dependencies: ["GuideKit"]),
     ]

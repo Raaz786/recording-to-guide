@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/mark.svg" width="96" height="96" alt="Recording to Guide logo"></p>
+
 # recording-to-guide
 
 Turn a screen recording into a step-by-step written guide, with screenshots.
@@ -70,6 +72,11 @@ The first time it transcribes narration, macOS asks whether `rtg` may use speech
 - A video does not record clicks, so steps come from screen changes.
 - Silent recordings give rougher step text than narrated ones.
 - Every pause while scrolling becomes a step, so a recording that scrolls through a long page gives many steps.
+
+## Website and brand
+
+- `website/` is the project's website: plain static files with no build step. `netlify.toml` tells Netlify to serve that folder.
+- `branding/` holds the logo and the colour, type and voice rules. Run `scripts/make-icon.sh` after changing the logo.
 
 ## Development
 
