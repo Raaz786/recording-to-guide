@@ -86,6 +86,16 @@ macOS grants privacy permissions to the "responsible" process, which for a Termi
 
 The app does not need this. An app is its own responsible process and uses `AppleSpeechTranscriber` directly.
 
+### The app
+
+- One window with three screens: drop, working, editor.
+- `AppModel` holds the state (`empty`, `working`, `ready`, `failed`) and performs the actions. Views only display and edit it.
+- The narration language is chosen on the drop screen from the languages this Mac can transcribe on-device, plus "None". The choice is remembered.
+- While editing, steps keep the numbers they were created with. `GuideResult.renumbered()` numbers them 1, 2, 3 once, at export, and renames their images to match.
+- Export uses the standard save panel and then shows the result in Finder.
+- `scripts/build-app.sh` wraps the built binary into `dist/Recording to Guide.app` and signs it ad hoc.
+- `--snapshot <png> [--recording <file>]` saves a picture of the window and quits, so the app's appearance can be checked from a script.
+
 ## Error handling
 
 - File is not a readable video: stop with a clear message.

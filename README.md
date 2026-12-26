@@ -8,7 +8,22 @@ Everything runs on your Mac. Nothing is uploaded.
 
 ## Status
 
-Early. The engine and the `rtg` Terminal command work. The Mac app is next.
+Early. The Mac app and the `rtg` Terminal command both work. There is no downloadable release yet; build it from source.
+
+## The app
+
+```bash
+git clone https://github.com/Raaz786/recording-to-guide.git
+cd recording-to-guide
+scripts/build-app.sh
+open "dist/Recording to Guide.app"
+```
+
+1. Drop a screen recording on the window, or choose one.
+2. Fix the step text and delete the steps you do not want.
+3. Export a Markdown folder or one HTML file.
+
+If you talk in your recordings, pick your language under Narration first. The first time, macOS asks whether the app may use speech recognition. For a language that is not in the list, choose None.
 
 ## How it works
 
@@ -21,7 +36,7 @@ Early. The engine and the `rtg` Terminal command work. The Mac app is next.
 - macOS 14 or later
 - Apple's Command Line Tools (`xcode-select --install`). Full Xcode is not needed.
 
-## Build
+## The Terminal command: build
 
 ```bash
 git clone https://github.com/Raaz786/recording-to-guide.git
@@ -29,7 +44,7 @@ cd recording-to-guide
 swift build -c release
 ```
 
-## Use
+## The Terminal command: use
 
 ```bash
 .build/release/rtg "My recording.mov"

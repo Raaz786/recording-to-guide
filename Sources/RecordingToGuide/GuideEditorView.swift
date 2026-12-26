@@ -99,9 +99,14 @@ struct StepCard: View {
                 .buttonStyle(.borderless)
                 .help("Delete this step")
             }
+            // The plain style wraps onto more lines; the rounded-border style stays on one line and clips.
             TextField(GuideExporter.placeholder, text: $text, axis: .vertical)
-                .textFieldStyle(.roundedBorder)
-                .lineLimit(1...6)
+                .textFieldStyle(.plain)
+                .lineLimit(1...8)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.separator))
             if let image {
                 Image(nsImage: image)
                     .resizable()
