@@ -20,3 +20,7 @@ build/
 
 # Secrets
 .env
+
+# Swift Package Manager
+.build/
+Package.resolved
