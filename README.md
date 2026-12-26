@@ -4,15 +4,64 @@ Turn a screen recording into a step-by-step written guide, with screenshots.
 
 Record yourself doing a task once. Get a how-to document you can hand to a teammate or a client.
 
+Everything runs on your Mac. Nothing is uploaded.
+
 ## Status
 
-Early work in progress. The design is being written; there is nothing to install yet.
+Early. The engine and the `rtg` Terminal command work. The Mac app is next.
 
-## Planned
+## How it works
 
-- Runs on macOS
-- Takes a screen recording (`.mov` or `.mp4`) as input
-- Produces a written guide with a screenshot for each step
+1. It watches for moments where the screen changes and then settles. Each settled screen becomes a step with one screenshot.
+2. If you talked while recording, your words become the step text (transcribed on-device).
+3. If the recording is silent, it uses the text that newly appeared on screen.
+
+## Requirements
+
+- macOS 14 or later
+- Apple's Command Line Tools (`xcode-select --install`). Full Xcode is not needed.
+
+## Build
+
+```bash
+git clone https://github.com/Raaz786/recording-to-guide.git
+cd recording-to-guide
+swift build -c release
+```
+
+## Use
+
+```bash
+.build/release/rtg "My recording.mov"
+```
+
+This writes a folder named `My recording guide` next to the recording, holding `guide.md` and an `images` folder.
+
+Options:
+
+| Option | What it does |
+|---|---|
+| `--out <folder>` | Where to write the guide |
+| `--format html` | One self-contained HTML file instead of Markdown |
+| `--title <text>` | Guide title (default: the recording's file name) |
+| `--locale <id>` | Language of the narration, such as `en-US` or `en-IN` |
+| `--no-speech` | Ignore the audio and use on-screen text only |
+
+The first time it transcribes narration, macOS asks for permission to use speech recognition.
+
+## Limits
+
+- Narration works for languages Apple's on-device speech recognition supports. Others fall back to on-screen text.
+- A video does not record clicks, so steps come from screen changes.
+- Silent recordings give rougher step text than narrated ones.
+
+## Development
+
+```bash
+swift test
+```
+
+Design notes are in `docs/superpowers/specs`.
 
 ## License
 
